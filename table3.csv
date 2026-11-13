@@ -1,0 +1,8 @@
+Path,Coefficients,Standard Error,p-value
+LOS -> Kinesiophobia,0.40,0.08,0.015
+Kinesiophobia -> Proprioception,-0.35,0.07,0.023
+LOS -> Fatigue,0.45,0.09,0.035
+Fatigue -> Proprioception,-0.30,0.06,0.012
+LOS -> Proprioception,-0.50,0.10,0.014
+LOS -> Kinesiophobia -> Proprioception,Indirect: -0.14,0.05,0.049
+LOS -> Fatigue -> Proprioception,Indirect: -0.135,0.045,0.047

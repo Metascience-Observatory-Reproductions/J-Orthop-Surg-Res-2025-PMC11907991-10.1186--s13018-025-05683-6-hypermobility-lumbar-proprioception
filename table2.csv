@@ -1,0 +1,14 @@
+Characteristic,HMS Group (n = 72),Control Group (n = 72),P-Value,Mean Difference,Cohen’s d
+LOS - Forward (%),40.18 ± 4.67,77.87 ± 8.97,< 0.001,37.69,5.27
+LOS - Right-Forward (%),67.89 ± 7.89,87.98 ± 10.87,< 0.001,20.09,2.12
+LOS - Right (%),71.05 ± 11.23,91.27 ± 11.23,< 0.001,20.22,1.80
+LOS - Right-Backward (%),88.88 ± 13.45,96.67 ± 13.56,< 0.001,7.79,0.58
+LOS - Backward (%),86.23 ± 12.22,94.24 ± 11.25,< 0.001,8.01,0.68
+LOS - Left-Backward (%),78.45 ± 9.98,89.97 ± 10.98,< 0.001,11.52,1.10
+LOS - Left (%),83.37 ± 9.78,93.67 ± 12.34,< 0.001,10.30,0.93
+LOS - Left-Forward (%),87.34 ± 11.23,96.89 ± 13.45,< 0.001,9.55,0.77
+LOS - Total Objective (%),77.93 ± 9.87,95.67 ± 11.34,< 0.001,17.74,1.67
+Proprioception Error- Flexion (°),4.03 ± 1.07,2.94 ± 0.81,< 0.001,-1.09,-1.15
+Proprioception error - Extension (°),4.63 ± 1.86,2.88 ± 0.64,< 0.001,-1.75,-1.26
+Proprioception Error- Lateral Bending Left (°),5.42 ± 0.90,2.58 ± 0.74,< 0.001,-2.84,-3.45
+Proprioception Error - Lateral Bending Right (°),5.86 ± 0.78,2.98 ± 0.99,< 0.001,-2.88,-3.23
