@@ -32,14 +32,43 @@ The recipe, in the language the authors probably used (Python/NumPy):
 
 ```python
 import numpy as np
+
 np.random.seed(0)
-np.random.normal(size=360)                        # draws 0-359: not in the workbook
-for column in SHEET_COLUMNS:                      # Physical_Activity, TSK, ..., Lumbar_Proprioception_Right
-    hms     = np.random.normal(HMS_MEAN, HMS_SD, 72)         # sheet rows 2-73
-    control = np.random.normal(CONTROL_MEAN, CONTROL_SD, 72) # sheet rows 74-145
+np.random.normal(size=360)            # stream positions 0-359: not in the workbook
+
+# (sheet column, HMS mean, HMS SD, Control mean, Control SD): the printed "mean ± SD" of Tables 1 and 2
+SPECS = [
+    ("Physical_Activity",               3.78, 1.54,  3.58, 1.29),   # Table 1
+    ("TSK",                            35.34, 6.54, 20.45, 3.56),   # Table 1
+    ("Beighton_Score",                  5.46, 1.87,  2.45, 1.35),   # Table 1
+    ("FSS",                             5.42, 1.77,  2.56, 1.05),   # Table 1
+    ("SF36_Score",                     38.39, 25.66, 80.0, 15.56),  # Table 1
+    ("LOS_Forward",                    40.18, 4.67, 77.87,  8.97),  # Table 2
+    ("LOS_Right_Forward",              67.89, 7.89, 87.98, 10.87),  # Table 2
+    ("LOS_Right",                      71.05, 11.23, 91.27, 11.23), # Table 2
+    ("LOS_Right_Backward",             88.88, 13.45, 96.67, 13.56), # Table 2
+    ("LOS_Backward",                   86.23, 12.22, 94.24, 11.25), # Table 2
+    ("LOS_Left_Backward",              78.45, 9.98, 89.97, 10.98),  # Table 2
+    ("LOS_Left",                       83.37, 9.78, 93.67, 12.34),  # Table 2
+    ("LOS_Left_Forward",               87.34, 11.23, 96.89, 13.45), # Table 2
+    ("LOS_Total",                      77.93, 9.87, 95.67, 11.34),  # Table 2
+    ("Lumbar_Proprioception_Flexion",   4.03, 1.07,  2.94,  0.81),  # Table 2
+    ("Lumbar_Proprioception_Extension", 4.63, 1.86,  2.88,  0.64),  # Table 2
+    ("Lumbar_Proprioception_Left",      5.42, 0.90,  2.58,  0.74),  # Table 2
+    ("Lumbar_Proprioception_Right",     5.86, 0.78,  2.98,  0.99),  # Table 2
+]
+
+columns = {}
+for name, hms_mean, hms_sd, control_mean, control_sd in SPECS:
+    hms = np.random.normal(hms_mean, hms_sd, 72)                  # sheet rows 2-73
+    control = np.random.normal(control_mean, control_sd, 72)      # sheet rows 74-145
+    columns[name] = np.concatenate([hms, control])                # 144 values of this sheet column
+
+for name, values in columns.items():
+    print(name, values[:3])
 ```
 
-- **Parameters.** `HMS_MEAN, HMS_SD, CONTROL_MEAN, CONTROL_SD` are the printed "mean ± SD" of each row: `Physical_Activity` 3.78 ± 1.54 and 3.58 ± 1.29, `TSK` 35.34 ± 6.54 and 20.45 ± 3.56, and so on through the Table 1 rows (Physical activity, TSK, Beighton, FSS, SF-36) and the 13 Table 2 rows (nine LOS, four proprioception).
+- **Parameters.** The four numbers per column in `SPECS` (HMS mean, HMS SD, Control mean, Control SD) are the printed "mean ± SD" of each row: `Physical_Activity` 3.78 ± 1.54 and 3.58 ± 1.29, `TSK` 35.34 ± 6.54 and 20.45 ± 3.56, and so on through the Table 1 rows (Physical activity, TSK, Beighton, FSS, SF-36) and the 13 Table 2 rows (nine LOS, four proprioception).
 - **Order.** Stream order equals the sheet's column order, which equals the order of the rows in Table 1 and then Table 2. Each group's block directly follows the previous one: 36 blocks of 72 draws, stream positions 360-2951.
 - **No derived columns.** Every numeric column is drawn directly; `LOS_Total` is its own draw, not a function of the other LOS columns (check 9).
 - **The paper does not say the values were simulated.**
