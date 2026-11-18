@@ -10,6 +10,10 @@
 
 Mohammad A. ALMohiza, Ravi Shankar Reddy. "Exploring the dynamics of stability and lumbar proprioception in hypermobility syndrome: a comparative and mediation analysis". *Journal of Orthopaedic Surgery and Research* 20, article 285 (2025). DOI: [10.1186/s13018-025-05683-6](https://doi.org/10.1186/s13018-025-05683-6). Europe PMC: [PMC11907991](https://europepmc.org/article/PMC/PMC11907991).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The supplementary file `13018_2025_5683_MOESM1_ESM.xlsx` has one sheet, "Experimental Data" (A1:T145): 18 numeric columns (`Physical_Activity`, `TSK`, `Beighton_Score`, `FSS`, `SF36_Score`, nine `LOS_*` columns, four `Lumbar_Proprioception_*` columns), a `Group` column (also repeated in column T) and 144 rows. The cells hold 15-16 significant digits (shown to one decimal in Excel). It is transcribed in `experimental_data.csv`; the second `Group` column is named `Group_2` there. `table1.csv`, `table2.csv` and `table3.csv` transcribe the paper's tables.
@@ -205,7 +209,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding). "The authors extend their appreciation to the Deanship of Scientific Research at King Khalid University for funding this work through a small group project under grant number RGP. 1/117/45."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
